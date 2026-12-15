@@ -249,6 +249,51 @@
       "term": "gigaparsec",
       "def": "A billion parsecs, about 3.26 billion light years.",
       "exact": false
+    },
+    {
+      "term": "glymphatic system",
+      "def": "The brain's fluid pathway: cerebrospinal fluid flows in along the arteries, washes through the gaps between cells and drains out along the veins. The name joins glia and lymphatic.",
+      "exact": false
+    },
+    {
+      "term": "cerebrospinal fluid",
+      "def": "The clear fluid that surrounds the brain and spinal cord and flows through channels around the brain's blood vessels.",
+      "exact": false
+    },
+    {
+      "term": "norepinephrine",
+      "def": "A chemical messenger that keeps the brain alert. Its level swings slowly up and down during deep sleep.",
+      "exact": true
+    },
+    {
+      "term": "vasomotion",
+      "def": "Slow, rhythmic widening and narrowing of small blood vessels, independent of the heartbeat.",
+      "exact": true
+    },
+    {
+      "term": "amyloid-beta",
+      "def": "A small protein released by active neurons that, when it builds up, clumps into the plaques of Alzheimer's disease.",
+      "exact": true
+    },
+    {
+      "term": "tau",
+      "def": "A protein inside neurons that can leak into the fluid between cells and, in Alzheimer's disease, forms tangles.",
+      "exact": true
+    },
+    {
+      "term": "aquaporin-4",
+      "def": "A water channel that studs the feet of star-shaped glial cells and helps fluid cross into brain tissue.",
+      "exact": true
+    },
+    {
+      "term": "non-REM sleep",
+      "def": "The deeper stages of sleep without rapid eye movements, marked by large, slow electrical waves.",
+      "exact": false
+    },
+    {
+      "term": "zolpidem",
+      "def": "A widely prescribed sleeping pill, sold under the brand name Ambien.",
+      "exact": true
     }
   ]
 }
