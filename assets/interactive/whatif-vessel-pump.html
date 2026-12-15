@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The vessel pump - What If</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFE7D2;--card:#F4EEDD;--ink:#241F16;--soft:#4A4132;--line:rgba(36,31,22,.2);--a:#4F7266;--b:#8C3F2E;--c:#6B5B7A;--gold:#B8863F;--sea:#3F6E8C;--p1:#4F7266;--p2:#8C3F2E;--p3:#6B5B7A;--p4:#3F6E8C;--p5:#B8863F;--p6:#7A6A3A}
+:root[data-theme=dark]{--bg:#171B30;--card:#1D2242;--ink:#EDE7D5;--soft:#B7AE95;--line:rgba(237,231,213,.2);--a:#7FB5A2;--b:#E08A72;--c:#A596B8;--gold:#D8B570;--sea:#7DB0D0;--p1:#7FB5A2;--p2:#E08A72;--p3:#A596B8;--p4:#7DB0D0;--p5:#D8B570;--p6:#B9A86A}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:12px 12px 16px}
+svg{width:100%;height:auto;display:block}svg text{font-family:"Source Serif 4",Georgia,serif;fill:var(--ink);font-size:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chips button,.go{font:500 .72rem "IBM Plex Mono",monospace;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 10px;border-radius:6px;cursor:pointer;min-height:36px}
+.chips button[aria-pressed=true],.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-top:10px}
+.panel h2{font:600 1.05rem Fraunces,Georgia,serif;margin:0 0 6px}.panel p{margin:0 0 8px;font-size:.95rem;line-height:1.55}
+.panel .ev{font-size:.82rem;color:var(--soft);border-top:1px solid var(--line);padding-top:8px;margin:8px 0 0}
+input[type=range]{width:100%;accent-color:var(--gold);margin:4px 0 2px}
+.lab{font:400 .72rem "IBM Plex Mono",monospace;color:var(--soft);display:flex;justify-content:space-between;gap:8px;margin-top:6px}.lab b{color:var(--ink);font-weight:500}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}.read div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:500 .74rem "IBM Plex Mono",monospace}.read b{display:block;font:600 1.1rem Fraunces,Georgia,serif;margin-top:2px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+canvas{width:100%;height:auto;aspect-ratio:1;display:block;border:1px solid var(--line);border-radius:6px;background:var(--card);touch-action:manipulation;cursor:crosshair}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0 0}.row input{flex:1}
+.pill{display:inline-block;font:500 .72rem "IBM Plex Mono",monospace;border:1px solid var(--gold);border-radius:20px;padding:2px 9px;margin-left:4px}
+
+svg text.t{font:400 10px "IBM Plex Mono",monospace;fill:var(--soft)}
+svg text.k{font:500 10px "IBM Plex Mono",monospace;fill:var(--ink)}
+.lamp{display:flex;align-items:center;gap:8px;font:400 .72rem "IBM Plex Mono",monospace;color:var(--soft);margin:8px 0 0}
+.lamp i{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);background:var(--gold);display:inline-block}
+</style><script>(function(){var r=document.documentElement;function s(){var t=null;try{t=parent.document.documentElement.getAttribute("data-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t)}s();try{new MutationObserver(s).observe(parent.document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}})();</script></head><body><main>
+<div class="chips" role="group" aria-label="Sleep state">
+<button type="button" data-m="0" aria-pressed="true">Awake</button><button type="button" data-m="1" aria-pressed="false">Natural deep sleep</button><button type="button" data-m="2" aria-pressed="false">Sedated sleep</button><button type="button" id="pb" class="go">Pause</button></div>
+<svg id="sv" viewBox="0 0 450 256" role="img" aria-label="Side view of a small brain artery inside its fluid channel. The artery wall pulses in slow waves, which pushes fluid droplets along the channel and down into brain tissue below">
+<rect x="0" y="0" width="450" height="256" fill="var(--card)"/>
+<g id="tissue"></g>
+<path id="chan" fill="var(--sea)" fill-rule="evenodd" opacity=".24"/>
+<path id="wall" fill="var(--b)" fill-rule="evenodd" opacity=".85"/>
+<path id="lum" fill="var(--b)" opacity=".16"/>
+<line x1="0" y1="106" x2="450" y2="106" stroke="var(--ink)" stroke-dasharray="2 5" opacity=".5"/>
+<g id="dots"></g><g id="drops"></g>
+<line x1="400" y1="16" x2="400" y2="106" stroke="var(--ink)" stroke-width="1.5" opacity=".55"/>
+<text class="t" x="8" y="11">Fluid channel around the artery</text><text class="t" x="8" y="66">Artery</text><text class="t" x="8" y="124">Brain tissue</text><text class="t" x="338" y="11">Counted here</text>
+<text class="k" id="cnt" x="8" y="249"></text>
+</svg>
+<div class="lamp"><i id="ne"></i><span>Norepinephrine, the alertness chemical: <b id="nel"></b></span></div>
+<div class="read"><div>Wall pulsing<b id="wp"></b></div><div>Fluid moved into tissue<b id="fm"></b></div></div>
+<div class="panel"><h2 id="h"></h2><p id="d"></p><p class="ev">Schematic. In the mouse experiments norepinephrine rose and fell about once every 50 seconds in natural deep sleep; here each cycle takes 8 seconds so it can be seen. Relative strengths are drawn to match the reported result that, with zolpidem, norepinephrine waves were about half as strong and fluid transport into the brain more than 30 percent lower (Hauglund and colleagues, 2025). Counts are in arbitrary units.</p></div>
+<script>
+
+var rm=matchMedia("(prefers-reduced-motion: reduce)").matches,NS="http://www.w3.org/2000/svg",CY=62,mode=0,t=0,total=0,run=!rm,last=0;
+var M=[{A:.1,F:.12,steady:1,wp:"almost none",ne:"high and steady",h:"Awake: the pump is off",d:"Norepinephrine stays high. The artery wall holds a steady tone and barely pulses, so the fluid around it hardly moves and very little is carried into the tissue."},
+{A:1,F:1,steady:0,wp:"strong, slow waves",ne:"rising and falling",h:"Deep sleep: a slow, strong pump",d:"Norepinephrine dips and surges in a slow rhythm. Each dip lets the artery relax and each surge squeezes it, and the pulsing wall pushes fluid along the channel and into the tissue."},
+{A:.5,F:.65,steady:0,wp:"weaker",ne:"smaller swings",h:"Sedated sleep: asleep, but a weaker pump",d:"The animal sleeps, but the norepinephrine waves are about half as strong. The wall pulses less and less fluid reaches the tissue. This is a mouse result, and it has not been measured the same way in people."}];
+var dots=[],drops=[],gD=document.getElementById("dots"),gR=document.getElementById("drops"),gT=document.getElementById("tissue");
+function mk(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+for(var i=0;i<30;i++){var c=mk("circle",{r:2.6,fill:"var(--gold)"});gD.appendChild(c);dots.push({x:(i*15)%450,f:Math.random(),up:i%2===0,el:c})}
+for(i=0;i<16;i++){var c2=mk("circle",{r:2.4,fill:"var(--gold)",opacity:0});gR.appendChild(c2);drops.push({el:c2,life:0,x:0,y:0})}
+for(var r=0;r<3;r++)for(var k=0;k<9;k++)gT.appendChild(mk("rect",{x:8+k*50,y:132+r*36,width:42,height:28,rx:9,fill:"var(--a)",opacity:.32}));
+function wave(x){return Math.sin((x/450)*6.283*1.6-t*(6.283/8))}
+function rad(x){return 15+M[mode].A*5*wave(x)}
+function render(){var xs=[];for(var x=0;x<=450;x+=10)xs.push([x,rad(x)]);
+function poly(off,sg){var s="";xs.forEach(function(a,i){s+=(i?" L":"M")+a[0]+","+(CY+sg*(a[1]+off))});return s}
+function polyR(off,sg){var s="";for(var i=xs.length-1;i>=0;i--)s+=" L"+xs[i][0]+","+(CY+sg*(xs[i][1]+off));return s}
+document.getElementById("lum").setAttribute("d",poly(0,-1)+polyR(0,1)+"Z");
+document.getElementById("wall").setAttribute("d",poly(7,-1)+polyR(7,1)+"Z "+poly(0,-1)+polyR(0,1)+"Z");
+document.getElementById("chan").setAttribute("d","M0,18 L450,18 L450,106 L0,106Z "+poly(7,-1)+polyR(7,1)+"Z")}
+function neLevel(){var m=M[mode];if(m.steady)return .95;return .5+m.A*.45*Math.sin(t*(6.283/8)+3.14)}
+function step(dt){t+=dt;var m=M[mode],sp=12+m.F*80;
+dots.forEach(function(o){o.x+=dt*sp;if(o.x>450)o.x-=450;var r7=rad(o.x)+7,lo,hi;if(o.up){lo=21;hi=CY-r7-3}else{lo=CY+r7+3;hi=103}var y=lo+(hi-lo)*o.f;o.el.setAttribute("cx",o.x);o.el.setAttribute("cy",y)});
+var rate=m.F*3;total+=dt*rate*2.2;
+if(Math.random()<dt*rate*5){var d=drops.find(function(z){return z.life<=0});if(d){d.life=1;d.x=20+Math.random()*370;d.y=106}}
+drops.forEach(function(d){if(d.life>0){d.life-=dt*.55;d.y+=dt*38;d.el.setAttribute("cx",d.x);d.el.setAttribute("cy",d.y);d.el.setAttribute("opacity",Math.max(0,d.life))}else d.el.setAttribute("opacity",0)});
+document.getElementById("ne").style.opacity=.15+.85*neLevel()}
+function paint(){render();var m=M[mode];document.getElementById("cnt").textContent="Fluid delivered so far: "+Math.floor(total)+" units";document.getElementById("fm").textContent=Math.floor(total)+" units";document.getElementById("wp").textContent=m.wp;document.getElementById("nel").textContent=m.ne;document.getElementById("h").textContent=m.h;document.getElementById("d").textContent=m.d;document.querySelectorAll(".chips [data-m]").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.m===mode)})}
+function tick(ts){if(!run)return;var dt=Math.min(.05,(ts-last)/1000);last=ts;step(dt);paint();requestAnimationFrame(tick)}
+document.querySelectorAll(".chips [data-m]").forEach(function(b){b.addEventListener("click",function(){mode=+b.dataset.m;total=0;if(!run)step(.01);paint()})});
+var pb=document.getElementById("pb");
+if(rm){pb.textContent="Step";pb.addEventListener("click",function(){step(.7);paint()})}
+else pb.addEventListener("click",function(){run=!run;pb.textContent=run?"Pause":"Play";if(run){last=performance.now();requestAnimationFrame(tick)}});
+try{new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}
+step(.01);paint();if(run){last=performance.now();requestAnimationFrame(tick)}
+
+</script>
+</main><script>(function(){function f(){try{frameElement.style.height=(document.querySelector("main").offsetHeight+2)+"px"}catch(e){}}addEventListener("load",f);addEventListener("resize",f);try{new ResizeObserver(f).observe(document.body)}catch(e){}})();</script></body></html>
