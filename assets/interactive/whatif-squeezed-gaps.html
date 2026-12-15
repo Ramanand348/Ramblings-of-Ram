@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Squeeze the tissue - What If</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFE7D2;--card:#F4EEDD;--ink:#241F16;--soft:#4A4132;--line:rgba(36,31,22,.2);--a:#4F7266;--b:#8C3F2E;--c:#6B5B7A;--gold:#B8863F;--sea:#3F6E8C;--p1:#4F7266;--p2:#8C3F2E;--p3:#6B5B7A;--p4:#3F6E8C;--p5:#B8863F;--p6:#7A6A3A}
+:root[data-theme=dark]{--bg:#171B30;--card:#1D2242;--ink:#EDE7D5;--soft:#B7AE95;--line:rgba(237,231,213,.2);--a:#7FB5A2;--b:#E08A72;--c:#A596B8;--gold:#D8B570;--sea:#7DB0D0;--p1:#7FB5A2;--p2:#E08A72;--p3:#A596B8;--p4:#7DB0D0;--p5:#D8B570;--p6:#B9A86A}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:12px 12px 16px}
+svg{width:100%;height:auto;display:block}svg text{font-family:"Source Serif 4",Georgia,serif;fill:var(--ink);font-size:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chips button,.go{font:500 .72rem "IBM Plex Mono",monospace;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 10px;border-radius:6px;cursor:pointer;min-height:36px}
+.chips button[aria-pressed=true],.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-top:10px}
+.panel h2{font:600 1.05rem Fraunces,Georgia,serif;margin:0 0 6px}.panel p{margin:0 0 8px;font-size:.95rem;line-height:1.55}
+.panel .ev{font-size:.82rem;color:var(--soft);border-top:1px solid var(--line);padding-top:8px;margin:8px 0 0}
+input[type=range]{width:100%;accent-color:var(--gold);margin:4px 0 2px}
+.lab{font:400 .72rem "IBM Plex Mono",monospace;color:var(--soft);display:flex;justify-content:space-between;gap:8px;margin-top:6px}.lab b{color:var(--ink);font-weight:500}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}.read div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:500 .74rem "IBM Plex Mono",monospace}.read b{display:block;font:600 1.1rem Fraunces,Georgia,serif;margin-top:2px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+canvas{width:100%;height:auto;aspect-ratio:1;display:block;border:1px solid var(--line);border-radius:6px;background:var(--card);touch-action:manipulation;cursor:crosshair}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0 0}.row input{flex:1}
+.pill{display:inline-block;font:500 .72rem "IBM Plex Mono",monospace;border:1px solid var(--gold);border-radius:20px;padding:2px 9px;margin-left:4px}
+
+canvas{width:100%;height:auto;aspect-ratio:450/320;display:block;border:1px solid var(--line);border-radius:6px;background:var(--card);touch-action:manipulation;cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font:400 .7rem "IBM Plex Mono",monospace;color:var(--soft);margin:8px 0 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+</style><script>(function(){var r=document.documentElement;function s(){var t=null;try{t=parent.document.documentElement.getAttribute("data-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t)}s();try{new MutationObserver(s).observe(parent.document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}})();</script></head><body><main>
+<div class="chips" role="group" aria-label="Brain state">
+<button type="button" id="bA" aria-pressed="true">Awake</button><button type="button" id="bS" aria-pressed="false">Asleep</button><button type="button" id="bP" class="go" aria-pressed="false">Pause</button></div>
+<canvas id="cv" width="450" height="320" role="img" aria-label="A slice of brain tissue drawn as tightly packed cells with thin fluid channels between them; tracer dots drift along the channels, and the channels widen when the slider moves toward sleep"></canvas>
+<div class="legend"><span><i style="background:var(--a);opacity:.55"></i>Cells</span><span><i style="background:var(--gold)"></i>Tracer in the gaps</span></div>
+<div class="lab"><span>Awake</span><span>State <b id="sv"></b></span><span>Asleep</span></div>
+<input type="range" id="s" min="0" max="100" step="1" value="0" aria-label="From awake to asleep">
+<div class="read"><div>Gap share of brain volume<b id="gf"></b></div><div>Amyloid-beta clearance<b id="cl"></b></div></div>
+<div class="panel"><h2 id="h"></h2><p id="d"></p><p class="ev">Schematic square lattice standing in for real tissue. The two end values, about 14 percent gap awake and about 23 percent asleep, and the roughly twofold faster clearance of amyloid-beta, are mouse measurements from Xie and colleagues (2013); points between them are interpolated.</p></div>
+<script>
+
+var cv=document.getElementById("cv"),cx=cv.getContext("2d"),W=450,H=320,P=64,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var sl=document.getElementById("s"),pts=[],run=!rm,last=0,seed=11;
+function rng(){seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296}
+var cols=Math.ceil(W/P)+1,rows=Math.ceil(H/P)+1;
+for(var i=0;i<cols*rows*2;i++){var hz=i%2==0,ci=Math.floor(rng()*cols),ri=Math.floor(rng()*rows);pts.push({h:hz,l:hz?ri:ci,u:rng()*(hz?W:H),j:(rng()-.5)*2})}
+function col(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+function st(){var v=+sl.value/100;return{v:v,f:.14+.09*v,c:1+v}}
+function draw(){var q=st(),side=P*Math.sqrt(1-q.f),gap=P-side;
+cx.clearRect(0,0,W,H);var A=col("--a"),G=col("--gold"),ink=col("--ink");
+cx.fillStyle=A;cx.globalAlpha=.5;
+for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var x=c*P+gap/2,y=r*P+gap/2;cx.beginPath();if(cx.roundRect)cx.roundRect(x,y,side,side,13);else cx.rect(x,y,side,side);cx.fill()}
+cx.globalAlpha=1;cx.fillStyle=ink;cx.globalAlpha=.55;
+for(r=0;r<rows;r++)for(c=0;c<cols;c++){cx.beginPath();cx.arc(c*P+P/2,r*P+P/2,3,0,6.3);cx.fill()}
+cx.globalAlpha=1;cx.fillStyle=G;
+pts.forEach(function(p){var x,y;if(p.h){x=p.u;y=p.l*P+p.j*gap*.22}else{x=p.l*P+p.j*gap*.22;y=p.u}cx.beginPath();cx.arc(x,y,2.4,0,6.3);cx.fill()});
+document.getElementById("sv").textContent=Math.round(q.v*100)+"%";
+document.getElementById("gf").textContent=Math.round(q.f*100)+"%";
+document.getElementById("cl").textContent=q.c.toFixed(1)+"x";
+var h,d;if(q.v<.15){h="Awake: packed tight";d="The cells press close, leaving gaps only a few percent of the way across. Signals cross short, well-defined distances, and fluid barely moves between the cells."}
+else if(q.v>.85){h="Asleep: the gaps open";d="The gaps hold nearly a quarter of the volume. Tracer and waste molecules slip through faster, and amyloid-beta leaves about twice as quickly as in the waking mouse. The cost is a brain too loosely packed to think with."}
+else{h="Between the two";d="Partway across, the gaps are wider and the flow is faster, but the tissue is not yet fully open. In the experiments the change tracked unconsciousness, not just stillness."}
+document.getElementById("h").textContent=h;document.getElementById("d").textContent=d;
+document.getElementById("bA").setAttribute("aria-pressed",q.v<.5);document.getElementById("bS").setAttribute("aria-pressed",q.v>=.5)}
+function tick(ts){if(!run)return;var dt=Math.min(.05,(ts-last)/1000);last=ts;var q=st();pts.forEach(function(p){p.u+=dt*38*q.c;var m=p.h?W:H;if(p.u>m)p.u-=m});draw();requestAnimationFrame(tick)}
+function go(v){sl.value=v;draw()}
+sl.addEventListener("input",draw);
+document.getElementById("bA").addEventListener("click",function(){go(0)});
+document.getElementById("bS").addEventListener("click",function(){go(100)});
+var pb=document.getElementById("bP");
+if(rm){pb.style.display="none"}
+pb.addEventListener("click",function(){run=!run;pb.textContent=run?"Pause":"Play";if(run){last=performance.now();requestAnimationFrame(tick)}});
+try{new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}
+draw();if(run){last=performance.now();requestAnimationFrame(tick)}
+
+</script>
+</main><script>(function(){function f(){try{frameElement.style.height=(document.querySelector("main").offsetHeight+2)+"px"}catch(e){}}addEventListener("load",f);addEventListener("resize",f);try{new ResizeObserver(f).observe(document.body)}catch(e){}})();</script></body></html>
