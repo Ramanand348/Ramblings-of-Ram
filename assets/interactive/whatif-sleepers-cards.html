@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sleepers field cards - What If</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFE7D2;--card:#F4EEDD;--ink:#241F16;--soft:#4A4132;--line:rgba(36,31,22,.2);--a:#4F7266;--b:#8C3F2E;--c:#6B5B7A;--gold:#B8863F;--sea:#3F6E8C;--p1:#4F7266;--p2:#8C3F2E;--p3:#6B5B7A;--p4:#3F6E8C;--p5:#B8863F;--p6:#7A6A3A}
+:root[data-theme=dark]{--bg:#171B30;--card:#1D2242;--ink:#EDE7D5;--soft:#B7AE95;--line:rgba(237,231,213,.2);--a:#7FB5A2;--b:#E08A72;--c:#A596B8;--gold:#D8B570;--sea:#7DB0D0;--p1:#7FB5A2;--p2:#E08A72;--p3:#A596B8;--p4:#7DB0D0;--p5:#D8B570;--p6:#B9A86A}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:12px 12px 16px}
+svg{width:100%;height:auto;display:block}svg text{font-family:"Source Serif 4",Georgia,serif;fill:var(--ink);font-size:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.chips button,.go{font:500 .72rem "IBM Plex Mono",monospace;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 10px;border-radius:6px;cursor:pointer;min-height:36px}
+.chips button[aria-pressed=true],.go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-top:10px}
+.panel h2{font:600 1.05rem Fraunces,Georgia,serif;margin:0 0 6px}.panel p{margin:0 0 8px;font-size:.95rem;line-height:1.55}
+.panel .ev{font-size:.82rem;color:var(--soft);border-top:1px solid var(--line);padding-top:8px;margin:8px 0 0}
+input[type=range]{width:100%;accent-color:var(--gold);margin:4px 0 2px}
+.lab{font:400 .72rem "IBM Plex Mono",monospace;color:var(--soft);display:flex;justify-content:space-between;gap:8px;margin-top:6px}.lab b{color:var(--ink);font-weight:500}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}.read div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:500 .74rem "IBM Plex Mono",monospace}.read b{display:block;font:600 1.1rem Fraunces,Georgia,serif;margin-top:2px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+canvas{width:100%;height:auto;aspect-ratio:1;display:block;border:1px solid var(--line);border-radius:6px;background:var(--card);touch-action:manipulation;cursor:crosshair}
+.row{display:flex;gap:8px;align-items:center;margin:8px 0 0}.row input{flex:1}
+.pill{display:inline-block;font:500 .72rem "IBM Plex Mono",monospace;border:1px solid var(--gold);border-radius:20px;padding:2px 9px;margin-left:4px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:10px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0;text-align:left;color:var(--ink);cursor:pointer;min-height:230px;font:inherit;overflow:hidden}
+.card:hover{border-color:var(--gold)}
+.face{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;height:100%}
+.card svg{width:100%;height:72px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card svg .f{fill:var(--a);fill-opacity:.4}.card svg .g{fill:var(--gold);fill-opacity:.55}.card svg .s{stroke-width:1.2;opacity:.6}
+.nm{font:600 1.02rem Fraunces,Georgia,serif;margin:0}
+.sub{font-size:.84rem;color:var(--soft);line-height:1.4;margin:0}
+.hint{font:400 .66rem "IBM Plex Mono",monospace;color:var(--soft);margin-top:auto;text-transform:uppercase;letter-spacing:.05em}
+.back{display:none}
+.card[aria-pressed=true] .front{display:none}.card[aria-pressed=true] .back{display:flex}
+.back p{margin:0;font-size:.82rem;line-height:1.45}.back b{font:500 .66rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--soft);display:block;margin-bottom:1px}
+.pill{display:inline-block;align-self:flex-start;font:500 .66rem "IBM Plex Mono",monospace;border:1px solid;border-radius:20px;padding:2px 9px}
+.p-m{color:var(--a);border-color:var(--a)}.p-i{color:var(--gold);border-color:var(--gold)}.p-o{color:var(--c);border-color:var(--c)}
+.key{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;font:400 .7rem "IBM Plex Mono",monospace;color:var(--soft);align-items:center}
+</style><script>(function(){var r=document.documentElement;function s(){var t=null;try{t=parent.document.documentElement.getAttribute("data-theme")}catch(e){}if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";r.setAttribute("data-theme",t)}s();try{new MutationObserver(s).observe(parent.document.documentElement,{attributes:true,attributeFilter:["data-theme"]})}catch(e){}})();</script></head><body><main>
+<div class="key"><span>Tap a card to turn it.</span><span class="pill p-m">Measured</span><span class="pill p-i">Inferred</span><span class="pill p-o">Open question</span></div>
+<div class="grid" id="g"></div>
+<div class="panel"><h2>Reading the cards</h2><p>The hypothesis predicts that every sleeper needs some form of washing. For animals with a large brain and a fluid pump, that is the plumbing studied in mice and people. For the rest, the cards show where the idea has to stretch.</p><p class="ev">Schematic icons. The pills grade how directly each claim about washing has been tested in that animal, not how well sleep itself is established, which it is in all five.</p></div>
+<script>
+
+var C=[
+{n:"Upside-down jellyfish",s:"No brain, but it sleeps",
+ icon:'<path d="M18 22 Q50 64 82 22 Z" class="g"/><path d="M26 22 Q22 8 30 4 M38 22 Q36 6 44 2 M50 22 Q50 6 56 2 M62 22 Q64 6 70 4 M74 22 Q80 8 76 6" class="s"/>',
+ how:"Rests bell-down on a lagoon floor. Its pulsing slows at night, and if it is kept awake it is slower the next day, the same debt pattern seen in animals with brains.",
+ wash:"A brain-free animal has no fluid pump of this kind, so the wash would have to be cell-level repair, the older job the plumbing may have grown from.",
+ ev:["p-o","Open question"]},
+{n:"Zebrafish",s:"A see-through window on cells",
+ icon:'<ellipse cx="46" cy="36" rx="30" ry="14" class="f"/><path d="M76 36 L94 24 L94 48 Z" class="f"/><path d="M34 24 Q38 36 34 48 M46 22 Q50 36 46 50 M58 24 Q62 36 58 48" class="s"/><circle cx="26" cy="32" r="2" fill="var(--ink)"/>',
+ how:"Larval fish are clear enough to watch single neurons in a living animal across day and night.",
+ wash:"Imaged neurons move their chromosomes more during sleep, and DNA breaks gathered during the day are repaired faster. That is maintenance inside cells, not fluid flow.",
+ ev:["p-m","Measured"]},
+{n:"Dolphin",s:"Half a brain at a time",
+ icon:'<path d="M8 46 Q20 18 56 24 Q76 26 90 14 Q88 34 70 42 Q44 56 22 52 Q12 52 8 46 Z" class="f"/><path d="M50 26 Q56 14 62 20" /><circle cx="22" cy="42" r="1.8" fill="var(--ink)"/>',
+ how:"Must surface to breathe, so it sleeps one hemisphere at a time while the other keeps it swimming.",
+ wash:"Each half would take its own turn at the wash. Fluid flow has not been measured in a dolphin brain, so this is a prediction.",
+ ev:["p-i","Inferred"]},
+{n:"Great frigatebird",s:"Sleeps while it flies",
+ icon:'<path d="M4 32 Q28 14 50 32 Q72 14 96 32 Q72 28 50 44 Q28 28 4 32 Z" class="f"/><path d="M50 32 L50 52"/>',
+ how:"Over open ocean it sleeps in short bursts during flight, well under an hour a day in all, and sleeps far more once it is back on land.",
+ wash:"The wash would be squeezed into fragments at sea and made up ashore. Clearance itself has not been measured in these birds.",
+ ev:["p-i","Inferred"]},
+{n:"Human",s:"Where the plumbing was seen",
+ icon:'<circle cx="42" cy="36" r="20" class="f"/><path d="M62 14 Q52 22 58 34 Q64 24 76 24 Q68 12 62 14 Z" class="g"/><path d="M34 34 Q38 38 42 34 M46 34 Q50 38 54 34" class="s"/><text x="70" y="52" style="font:600 11px IBM Plex Mono;fill:var(--soft);stroke:none">z z</text>',
+ how:"Slow brain waves in sleep are followed within seconds by blood leaving the head and fluid pulsing in, seen with scanners.",
+ wash:"One sleepless night raised amyloid-beta a few percent in scans, and a tracer lingered longer in the brain. Direct measures remain few and small.",
+ ev:["p-m","Measured"]}];
+var g=document.getElementById("g");
+C.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.className="card";b.setAttribute("aria-pressed","false");b.setAttribute("aria-label",c.n+": tap to turn the card");
+b.innerHTML='<div class="face front"><svg viewBox="0 0 100 60" role="img" aria-hidden="true">'+c.icon+'</svg><h2 class="nm">'+c.n+'</h2><p class="sub">'+c.s+'</p><span class="hint">Tap to turn</span></div>'+
+'<div class="face back"><h2 class="nm">'+c.n+'</h2><p><b>How it sleeps</b>'+c.how+'</p><p><b>Where the wash fits</b>'+c.wash+'</p><span class="pill '+c.ev[0]+'">'+c.ev[1]+'</span></div>';
+b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true")});g.appendChild(b)});
+
+</script>
+</main><script>(function(){function f(){try{frameElement.style.height=(document.querySelector("main").offsetHeight+2)+"px"}catch(e){}}addEventListener("load",f);addEventListener("resize",f);try{new ResizeObserver(f).observe(document.body)}catch(e){}})();</script></body></html>
