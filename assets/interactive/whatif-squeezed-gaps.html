@@ -33,7 +33,7 @@ canvas{width:100%;height:auto;aspect-ratio:450/320;display:block;border:1px soli
 <div class="legend"><span><i style="background:var(--a);opacity:.55"></i>Cells</span><span><i style="background:var(--gold)"></i>Tracer in the gaps</span></div>
 <div class="lab"><span>Awake</span><span>State <b id="sv"></b></span><span>Asleep</span></div>
 <input type="range" id="s" min="0" max="100" step="1" value="0" aria-label="From awake to asleep">
-<div class="read"><div>Gap share of brain volume<b id="gf"></b></div><div>Amyloid-beta clearance<b id="cl"></b></div></div>
+<div class="read"><div>Gap share of cortical volume<b id="gf"></b></div><div>Amyloid-beta clearance<b id="cl"></b></div></div>
 <div class="panel"><h2 id="h"></h2><p id="d"></p><p class="ev">Schematic square lattice standing in for real tissue. The two end values, about 14 percent gap awake and about 23 percent asleep, and the roughly twofold faster clearance of amyloid-beta, are mouse measurements from Xie and colleagues (2013); points between them are interpolated.</p></div>
 <script>
 
@@ -55,9 +55,9 @@ pts.forEach(function(p){var x,y;if(p.h){x=p.u;y=p.l*P+p.j*gap*.22}else{x=p.l*P+p
 document.getElementById("sv").textContent=Math.round(q.v*100)+"%";
 document.getElementById("gf").textContent=Math.round(q.f*100)+"%";
 document.getElementById("cl").textContent=q.c.toFixed(1)+"x";
-var h,d;if(q.v<.15){h="Awake: packed tight";d="The cells press close, leaving gaps only a few percent of the way across. Signals cross short, well-defined distances, and fluid barely moves between the cells."}
-else if(q.v>.85){h="Asleep: the gaps open";d="The gaps hold nearly a quarter of the volume. Tracer and waste molecules slip through faster, and amyloid-beta leaves about twice as quickly as in the waking mouse. The cost is a brain too loosely packed to think with."}
-else{h="Between the two";d="Partway across, the gaps are wider and the flow is faster, but the tissue is not yet fully open. In the experiments the change tracked unconsciousness, not just stillness."}
+var h,d;if(q.v<.15){h="Awake: packed tight";d="The cells press close, leaving only thin gaps between them. Signals cross short, well-defined distances, and fluid barely moves between the cells."}
+else if(q.v>.85){h="Asleep: the gaps open";d="The gaps hold nearly a quarter of the volume. Tracer and waste molecules slip through faster, and amyloid-beta leaves about twice as quickly as in the waking mouse. On the granted hypothesis, the cost is a brain too loosely packed to signal precisely."}
+else{h="Between the two";d="Partway across, the gaps are wider and the flow is faster, but the tissue is not yet fully open. In the experiments the change followed brain state, with low norepinephrine as the switch."}
 document.getElementById("h").textContent=h;document.getElementById("d").textContent=d;
 document.getElementById("bA").setAttribute("aria-pressed",q.v<.5);document.getElementById("bS").setAttribute("aria-pressed",q.v>=.5)}
 function tick(ts){if(!run)return;var dt=Math.min(.05,(ts-last)/1000);last=ts;var q=st();pts.forEach(function(p){p.u+=dt*38*q.c;var m=p.h?W:H;if(p.u>m)p.u-=m});draw();requestAnimationFrame(tick)}
